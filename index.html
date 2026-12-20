@@ -45,6 +45,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 'Barlow',s
 .kick{margin:0;font:700 14px/1.2 'Barlow';color:var(--lime)}
 h1{margin:8px 0 6px;font:italic 900 clamp(48px,12vw,84px)/.9 'Barlow Condensed';text-transform:uppercase;background:linear-gradient(180deg,#fff 30%,#8D927F);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
 .sub{margin:0;color:#C9CEBF;font-size:15px}
+.mesa{display:inline-block;margin:12px 0 0;padding:6px 14px;border-radius:999px;background:var(--lime);color:var(--bg);font:italic 900 22px/1 'Barlow Condensed';text-transform:uppercase}.mesa[hidden]{display:none}
 .seal{flex:none;width:118px;height:118px;border:2px dashed var(--lime);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transform:rotate(-8deg);text-align:center}
 .seal b{font:italic 900 22px/1 'Barlow Condensed';text-transform:uppercase}.seal span{font:700 11px/1 'Barlow';color:var(--lime)}.seal i{font-style:normal;font-size:11px;color:var(--mut)}
 @media(max-width:480px){.seal{width:88px;height:88px}.seal b{font-size:17px}}
@@ -52,7 +53,7 @@ h1{margin:8px 0 6px;font:italic 900 clamp(48px,12vw,84px)/.9 'Barlow Condensed';
 <header class="hero">
 <div class="hz"></div>
 <div class="wrap">
-<div><p class="kick">GO.PE · Fiesta de fin de ciclo Doomsday</p><h1>Carta de<br>bebidas</h1><p class="sub">Sáb. 19 dic · El Gran Maizal · Pide en la barra o en tu refugio</p></div>
+<div><p class="kick">GO.PE · Fiesta de fin de ciclo Doomsday</p><h1>Carta de<br>bebidas</h1><p class="sub">Sáb. 19 dic · El Gran Maizal · Pide en la barra o en tu refugio</p><p class="mesa" id="mesa" hidden></p></div>
 <div class="seal" aria-hidden="true"><span>Ciclo 2026-II</span><b>Terminado</b><i>00:00:00</i></div>
 </div>
 </header>
@@ -146,6 +147,8 @@ const I=[
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('cbl').innerHTML=C.map((c,i)=>`<article class="cb"><div class="stk"><img class="b" src="img/${c[3]}.webp" alt="${e(c[0])}">${c[4].map((m,j)=>`<img class="m${j}" src="img/${m}.webp" alt="">`).join('')}</div><div class="ct"><small>Combo N.º ${String(i+1).padStart(2,'0')}</small><h3>${e(c[0])}</h3><p class="mx">${e(c[1])}</p><div class="p"><span>S/</span> ${c[2]}</div></div><div class="det"><p class="ds">${e(c[6])}</p><ul>${c[5].map(x=>`<li>${e(x)}</li>`).join('')}</ul><span class="chip">Rinde unos ${c[7]} tragos</span></div></article>`).join('');
 document.getElementById('ind').innerHTML=I.map(g=>`<h3 class="cat">${e(g[0])}</h3><div class="grid">${g[1].map(t=>`<div class="it"><img src="img/${t[3]}.webp" alt="${e(t[0])}" loading="lazy"><h3>${e(t[0])}</h3><span class="d">${e(t[1])}</span><p class="ds2">${e(t[4])}</p><div class="p">S/ ${t[2]}</div></div>`).join('')}</div>`).join('');
+const mq=new URLSearchParams(location.search).get('mesa');
+if(mq&&/^\d{1,3}$/.test(mq)){const m=document.getElementById('mesa');m.textContent='Mesa '+mq.padStart(2,'0');m.hidden=false;}
 const tabs=[...document.querySelectorAll('.tabs a')];
 const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)tabs.forEach(t=>t.classList.toggle('on',t.dataset.s===x.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
 ['combos','individual'].forEach(id=>io.observe(document.getElementById(id)));
