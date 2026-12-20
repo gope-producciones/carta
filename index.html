@@ -74,11 +74,16 @@ section{padding:22px 0 8px}
 .ct .mx{margin:0;color:var(--lime);font-weight:700;font-size:16px;line-height:1.3}
 .ct .p{margin-top:auto;padding-top:8px;font:italic 900 50px/1 'Barlow Condensed';white-space:nowrap}
 .ct .p span{color:var(--lime)}
+.det{grid-column:1/-1;border-top:1px dashed #2A5510;padding:10px 4px 0 8px}
+.det .ds{margin:0 0 6px;color:#C9CEBF;font-size:15px;line-height:1.4}
+.det ul{margin:0 0 10px;padding:0;list-style:none;font-size:14px;line-height:1.5;color:var(--ink)}
+.det li::before{content:'✓ ';color:var(--lime);font-weight:700}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;background:#1D410A;color:var(--lime);font:700 12px/1.4 'Barlow'}
 </style>
 <main class="wrap">
 <section id="combos">
 <h2 class="sec">Combos</h2>
-<p class="note">Botella + su mezcla. Más barato que pedir todo por separado.</p>
+<p class="note">Botella + su mezcla. Más barato que pedir todo por separado. Cada trago se calcula con 45 ml.</p>
 <div class="combos" id="cbl"></div>
 </section>
 
@@ -88,7 +93,8 @@ section{padding:22px 0 8px}
 .it img{height:150px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
 .it h3{margin:8px 0 0;font:800 19px/1.05 'Barlow Condensed';min-height:40px;display:flex;align-items:center;text-wrap:balance}
 .it .d{color:var(--mut);font-size:12px}
-.it .p{margin-top:6px;font:italic 900 32px/1 'Barlow Condensed';color:var(--lime);white-space:nowrap}
+.it .ds2{margin:6px 0 0;color:#C9CEBF;font-size:13px;line-height:1.35;flex:1}
+.it .p{margin-top:8px;font:italic 900 32px/1 'Barlow Condensed';color:var(--lime);white-space:nowrap}
 .cat{margin:18px 0 10px;font:800 15px/1 'Barlow';color:var(--mut);text-transform:none}
 .flv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:14px}
 .fb{padding:14px 16px;background:#0F1D08;border:1px solid #2A5510;border-radius:12px}
@@ -115,22 +121,22 @@ footer .l{color:#C9CEBF;margin:6px auto 18px}
 <script>
 {
 const C=[
- ["Gold Label","+ 4 Red Bull",420,"01_gold",["rb","rb"]],
- ["Red Label","+ 3 Red Bull",170,"03_red",["rb","rb"]],
- ["Jägermeister","+ 3 Red Bull o Evervess",180,"16_jager",["rb","ginger"]],
- ["Cuatro Gallos","+ Evervess Ginger Ale",130,"14_gallos",["ginger"]],
- ["Cartavio Black","+ 2 Coca-Cola",90,"13_cartavio",["coca","coca"]],
- ["Kingston 62 Gold","+ 2 Coca-Cola",80,"kingston",["coca","coca"]],
- ["Russkaya Clásico","+ 2 Frugos del Valle",90,"10_rblue",["frugos","frugos"]],
- ["Russkaya Pink","+ 2 Frugos del Valle",90,"09_rpink",["frugos","frugos"]],
- ["Old Smuggler 200 ml","+ Coca-Cola",30,"smuggler",["coca"]]];
+ ["Gold Label","+ 4 Red Bull",420,"01_gold",["rb","rb"],["1 Johnnie Walker Gold Label Reserve 750 ml","4 Red Bull 250 ml"],"Whisky escocés suave, con notas de miel y vainilla.",16],
+ ["Red Label","+ 3 Red Bull",170,"03_red",["rb","rb"],["1 Johnnie Walker Red Label 750 ml","3 Red Bull 250 ml"],"Whisky escocés de sabor intenso y especiado.",16],
+ ["Jägermeister","+ 3 Red Bull o Evervess",180,"16_jager",["rb","ginger"],["1 Jägermeister 700 ml","3 Red Bull 250 ml o Evervess Ginger Ale"],"Licor alemán de hierbas. Se toma bien frío.",15],
+ ["Cuatro Gallos","+ Evervess Ginger Ale",130,"14_gallos",["ginger"],["1 Pisco Cuatro Gallos Quebranta 700 ml","1 Evervess Ginger Ale 1.5 L"],"Pisco peruano puro: el combo para chilcano.",15],
+ ["Cartavio Black","+ 2 Coca-Cola",90,"13_cartavio",["coca","coca"],["1 Ron Cartavio Black 750 ml","2 Coca-Cola"],"Ron peruano oscuro: el clásico cuba libre.",16],
+ ["Kingston 62 Gold","+ 2 Coca-Cola",80,"kingston",["coca","coca"],["1 Ron Kingston 62 Gold 750 ml","2 Coca-Cola"],"Ron dorado de Jamaica, suave para mezclar.",16],
+ ["Russkaya Clásico","+ 2 Frugos del Valle",90,"10_rblue",["frugos","frugos"],["1 Vodka Russkaya Clásico 750 ml","2 Frugos del Valle Fresh Citrus 500 ml"],"Vodka con jugo cítrico: fresco y fácil de tomar.",16],
+ ["Russkaya Pink","+ 2 Frugos del Valle",90,"09_rpink",["frugos","frugos"],["1 Vodka Russkaya Pink 750 ml","2 Frugos del Valle Fresh Citrus 500 ml"],"Vodka sabor fresa con jugo cítrico.",16],
+ ["Old Smuggler 200 ml","+ Coca-Cola",30,"smuggler",["coca"],["1 Whisky Old Smuggler 200 ml","1 Coca-Cola"],"Whisky escocés en petaca, para uno o dos.",4]];
 const I=[
- ["Licores",[["Gold Label Reserve","Whisky · 750 ml",380,"01_gold"],["Red Label","Whisky · 750 ml",135,"03_red"],["Old Smuggler","Whisky · 200 ml",25,"smuggler"],["Jägermeister","Licor · 700 ml",145,"16_jager"],["Cuatro Gallos","Pisco · 700 ml",120,"14_gallos"],["Russkaya Clásico","Vodka · 750 ml",80,"10_rblue"],["Russkaya Pink","Vodka · 750 ml",80,"09_rpink"],["Cartavio Black","Ron · 750 ml",80,"13_cartavio"],["Kingston 62 Gold","Ron · 750 ml",70,"kingston"],["Vino Rosé","Queirolo · 750 ml",35,"vino"]]],
- ["Listos para tomar",[["Four Loko","473 ml",20,"19_fourloko"],["Russkaya Wild","355 ml · 4 sabores",12,"wild_group"]]],
- ["Para mezclar",[["Red Bull","250 ml",15,"rb"],["Coca-Cola","Botella personal",8,"coca"],["Frugos del Valle","500 ml",6,"frugos"],["Agua Cielo","Botella",4,"agua"],["Evervess Ginger Ale","1.5 L",15,"ginger"]]]];
+ ["Licores",[["Gold Label Reserve","Whisky · 750 ml",380,"01_gold","Whisky escocés suave, notas de miel."],["Red Label","Whisky · 750 ml",135,"03_red","Whisky escocés intenso. Va bien con Red Bull."],["Old Smuggler","Whisky · 200 ml",25,"smuggler","Whisky escocés en petaca."],["Jägermeister","Licor · 700 ml",145,"16_jager","Licor alemán de hierbas, bien frío."],["Cuatro Gallos","Pisco · 700 ml",120,"14_gallos","Pisco quebranta puro. Ideal para chilcano."],["Russkaya Clásico","Vodka · 750 ml",80,"10_rblue","Vodka clásico, para mezclar."],["Russkaya Pink","Vodka · 750 ml",80,"09_rpink","Vodka sabor fresa."],["Cartavio Black","Ron · 750 ml",80,"13_cartavio","Ron peruano oscuro, para cuba libre."],["Kingston 62 Gold","Ron · 750 ml",70,"kingston","Ron dorado de Jamaica."],["Vino Rosé","Queirolo · 750 ml",35,"vino","Vino rosé peruano semiseco."]]],
+ ["Listos para tomar",[["Four Loko","473 ml",20,"19_fourloko","Lata lista para tomar. 8 sabores."],["Russkaya Wild","355 ml · 4 sabores",12,"wild_group","Botella lista para tomar. 4 sabores."]]],
+ ["Para mezclar",[["Red Bull","250 ml",15,"rb","Bebida energizante."],["Coca-Cola","Botella personal",8,"coca","Gaseosa, la clásica para el ron."],["Frugos del Valle","500 ml",6,"frugos","Bebida Fresh Citrus, va con vodka."],["Agua Cielo","Botella",4,"agua","Agua sin gas."],["Evervess Ginger Ale","1.5 L",15,"ginger","Ginger ale para chilcano o Jäger."]]]];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('cbl').innerHTML=C.map((c,i)=>`<article class="cb"><div class="stk"><img class="b" src="img/${c[3]}.webp" alt="${e(c[0])}">${c[4].map((m,j)=>`<img class="m${j}" src="img/${m}.webp" alt="">`).join('')}</div><div class="ct"><small>Combo N.º ${String(i+1).padStart(2,'0')}</small><h3>${e(c[0])}</h3><p class="mx">${e(c[1])}</p><div class="p"><span>S/</span> ${c[2]}</div></div></article>`).join('');
-document.getElementById('ind').innerHTML=I.map(g=>`<h3 class="cat">${e(g[0])}</h3><div class="grid">${g[1].map(t=>`<div class="it"><img src="img/${t[3]}.webp" alt="${e(t[0])}" loading="lazy"><h3>${e(t[0])}</h3><span class="d">${e(t[1])}</span><div class="p">S/ ${t[2]}</div></div>`).join('')}</div>`).join('');
+document.getElementById('cbl').innerHTML=C.map((c,i)=>`<article class="cb"><div class="stk"><img class="b" src="img/${c[3]}.webp" alt="${e(c[0])}">${c[4].map((m,j)=>`<img class="m${j}" src="img/${m}.webp" alt="">`).join('')}</div><div class="ct"><small>Combo N.º ${String(i+1).padStart(2,'0')}</small><h3>${e(c[0])}</h3><p class="mx">${e(c[1])}</p><div class="p"><span>S/</span> ${c[2]}</div></div><div class="det"><p class="ds">${e(c[6])}</p><ul>${c[5].map(x=>`<li>${e(x)}</li>`).join('')}</ul><span class="chip">Rinde unos ${c[7]} tragos</span></div></article>`).join('');
+document.getElementById('ind').innerHTML=I.map(g=>`<h3 class="cat">${e(g[0])}</h3><div class="grid">${g[1].map(t=>`<div class="it"><img src="img/${t[3]}.webp" alt="${e(t[0])}" loading="lazy"><h3>${e(t[0])}</h3><span class="d">${e(t[1])}</span><p class="ds2">${e(t[4])}</p><div class="p">S/ ${t[2]}</div></div>`).join('')}</div>`).join('');
 const tabs=[...document.querySelectorAll('.tabs a')];
 const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)tabs.forEach(t=>t.classList.toggle('on',t.dataset.s===x.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
 ['combos','individual'].forEach(id=>io.observe(document.getElementById(id)));
