@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de bebidas · GO.PE Doomsday</title>
+<meta name="description" content="Carta de bebidas de la fiesta de fin de ciclo GO.PE Doomsday: combos y bebidas individuales con precios.">
+<meta name="theme-color" content="#070D05">
+<meta property="og:title" content="Carta de bebidas · GO.PE Doomsday">
+<meta property="og:description" content="Combos desde S/ 30. Sáb. 19 dic · El Gran Maizal.">
+<meta property="og:image" content="img/01_gold.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D05'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='30' font-weight='900' text-anchor='middle' fill='%23C4F00E'%3EGO%3C/text%3E%3C/svg%3E">
+<style>
+/* VOICE: party menu, night, fast to scan in a dark venue
+   IDEA: the bunker bar's ration board, lit in radioactive lime
+   PICTURE: real bottles glowing on dark cards
+   COLOUR and TYPE: bunker black, deep green, lime accent; Barlow Condensed 900 italic + Barlow
+   LAYOUT: sticky tabs, one-column cards on phone, grid on desktop */
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:900;font-style:italic;font-display:swap;src:url(fonts/barlow-condensed-latin-900-italic.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
+:root{--bg:#070D05;--card:#0B1407;--line:#1D410A;--lime:#C4F00E;--vip:#7BDB11;--ink:#F2F4EE;--mut:#9BA192}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.5 'Barlow',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.hz{height:12px;background:repeating-linear-gradient(-45deg,var(--lime) 0 12px,var(--bg) 12px 24px)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+<style>
+.hero{background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(29,65,10,.75),rgba(29,65,10,0) 75%)}
+.hero .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:22px}
+.kick{margin:0;font:700 14px/1.2 'Barlow';color:var(--lime)}
+h1{margin:8px 0 6px;font:italic 900 clamp(48px,12vw,84px)/.9 'Barlow Condensed';text-transform:uppercase;background:linear-gradient(180deg,#fff 30%,#8D927F);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.sub{margin:0;color:#C9CEBF;font-size:15px}
+.seal{flex:none;width:118px;height:118px;border:2px dashed var(--lime);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transform:rotate(-8deg);text-align:center}
+.seal b{font:italic 900 22px/1 'Barlow Condensed';text-transform:uppercase}.seal span{font:700 11px/1 'Barlow';color:var(--lime)}.seal i{font-style:normal;font-size:11px;color:var(--mut)}
+@media(max-width:480px){.seal{width:88px;height:88px}.seal b{font-size:17px}}
+</style>
+<header class="hero">
+<div class="hz"></div>
+<div class="wrap">
+<div><p class="kick">GO.PE · Fiesta de fin de ciclo Doomsday</p><h1>Carta de<br>bebidas</h1><p class="sub">Sáb. 19 dic · El Gran Maizal · Pide en la barra o en tu refugio</p></div>
+<div class="seal" aria-hidden="true"><span>Ciclo 2026-II</span><b>Terminado</b><i>00:00:00</i></div>
+</div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:rgba(7,13,5,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;padding-top:10px;padding-bottom:10px}
+.tabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:800 19px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.3px}
+.tabs a.on{background:var(--lime);border-color:var(--lime);color:var(--bg)}
+.tabs a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+</style>
+<nav class="tabs" aria-label="Secciones"><div class="wrap"><a href="#combos" class="on" data-s="combos">Combos</a><a href="#individual" data-s="individual">Individual</a></div></nav>
+
+<style>
+section{padding:22px 0 8px}
+.sec{display:flex;align-items:center;gap:12px;margin:0 0 6px;font:italic 900 30px/1 'Barlow Condensed';text-transform:uppercase}
+.sec::after{content:'';flex:1;height:1px;background:#2A5510}
+.note{margin:0 0 14px;color:var(--mut);font-size:14px}
+.combos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.cb{position:relative;display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;min-height:200px;padding:14px 14px 14px 8px;background:radial-gradient(ellipse 50% 70% at 20% 60%,rgba(196,240,14,.2),rgba(196,240,14,0) 72%),var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cb::after{content:'';position:absolute;right:0;top:0;width:40px;height:5px;background:var(--lime)}
+.stk{position:relative;height:184px;align-self:end}
+.stk img{position:absolute;bottom:0;width:auto;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.7))}
+.stk .b{left:0;height:184px;max-width:84px}.stk .m0{right:2px;height:92px;z-index:2}.stk .m1{right:28px;height:84px;z-index:1}
+.ct{display:flex;flex-direction:column}
+.ct small{color:var(--mut);font-size:12px}
+.ct h3{margin:4px 0 2px;font:800 26px/1 'Barlow Condensed';text-transform:uppercase}
+.ct .mx{margin:0;color:var(--lime);font-weight:700;font-size:16px;line-height:1.3}
+.ct .p{margin-top:auto;padding-top:8px;font:italic 900 50px/1 'Barlow Condensed';white-space:nowrap}
+.ct .p span{color:var(--lime)}
+</style>
+<main class="wrap">
+<section id="combos">
+<h2 class="sec">Combos</h2>
+<p class="note">Botella + su mezcla. Más barato que pedir todo por separado.</p>
+<div class="combos" id="cbl"></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(47%,170px),1fr));gap:10px}
+.it{display:flex;flex-direction:column;align-items:center;padding:12px 8px;text-align:center;background:radial-gradient(ellipse 65% 50% at 50% 40%,rgba(196,240,14,.17),rgba(196,240,14,0) 72%),var(--card);border:1px solid var(--line);border-radius:12px}
+.it img{height:150px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.it h3{margin:8px 0 0;font:800 19px/1.05 'Barlow Condensed';min-height:40px;display:flex;align-items:center;text-wrap:balance}
+.it .d{color:var(--mut);font-size:12px}
+.it .p{margin-top:6px;font:italic 900 32px/1 'Barlow Condensed';color:var(--lime);white-space:nowrap}
+.cat{margin:18px 0 10px;font:800 15px/1 'Barlow';color:var(--mut);text-transform:none}
+.flv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:14px}
+.fb{padding:14px 16px;background:#0F1D08;border:1px solid #2A5510;border-radius:12px}
+.fb h4{margin:0 0 4px;font:italic 900 22px/1 'Barlow Condensed';text-transform:uppercase}.fb p{margin:0;color:#C9CEBF;font-size:15px}
+</style>
+<section id="individual">
+<h2 class="sec">Individual</h2>
+<p class="note">Precio por botella o unidad.</p>
+<div id="ind"></div>
+<div class="flv">
+<div class="fb"><h4>Sabores Four Loko</h4><p>Gold · Sandía · Purple · Green · Blue · Maracuyá · White · Piña Express</p></div>
+<div class="fb"><h4>Sabores Russkaya Wild</h4><p>Tropical Orange · Passion Fruit · Sex on the Beach · Fresh Apple</p></div>
+</div>
+</section>
+</main>
+
+<style>
+footer{margin-top:28px;text-align:center;color:var(--mut);font-size:13px}
+footer p{margin:0 auto;padding:0 16px;max-width:640px}
+footer .l{color:#C9CEBF;margin:6px auto 18px}
+</style>
+<footer><p>Precios en soles. Stock limitado: hasta agotar.</p><p class="l">Prohibida la venta de bebidas alcohólicas a menores de 18 años · Tomar bebidas alcohólicas en exceso es dañino</p><div class="hz"></div></footer>
+
+<script>
+{
+const C=[
+ ["Gold Label","+ 4 Red Bull",420,"01_gold",["rb","rb"]],
+ ["Red Label","+ 3 Red Bull",170,"03_red",["rb","rb"]],
+ ["Jägermeister","+ 3 Red Bull o Evervess",180,"16_jager",["rb","ginger"]],
+ ["Cuatro Gallos","+ Evervess Ginger Ale",130,"14_gallos",["ginger"]],
+ ["Cartavio Black","+ 2 Coca-Cola",90,"13_cartavio",["coca","coca"]],
+ ["Kingston 62 Gold","+ 2 Coca-Cola",80,"kingston",["coca","coca"]],
+ ["Russkaya Clásico","+ 2 Frugos del Valle",90,"10_rblue",["frugos","frugos"]],
+ ["Russkaya Pink","+ 2 Frugos del Valle",90,"09_rpink",["frugos","frugos"]],
+ ["Old Smuggler 200 ml","+ Coca-Cola",30,"smuggler",["coca"]]];
+const I=[
+ ["Licores",[["Gold Label Reserve","Whisky · 750 ml",380,"01_gold"],["Red Label","Whisky · 750 ml",135,"03_red"],["Old Smuggler","Whisky · 200 ml",25,"smuggler"],["Jägermeister","Licor · 700 ml",145,"16_jager"],["Cuatro Gallos","Pisco · 700 ml",120,"14_gallos"],["Russkaya Clásico","Vodka · 750 ml",80,"10_rblue"],["Russkaya Pink","Vodka · 750 ml",80,"09_rpink"],["Cartavio Black","Ron · 750 ml",80,"13_cartavio"],["Kingston 62 Gold","Ron · 750 ml",70,"kingston"],["Vino Rosé","Queirolo · 750 ml",35,"vino"]]],
+ ["Listos para tomar",[["Four Loko","473 ml",20,"19_fourloko"],["Russkaya Wild","355 ml · 4 sabores",12,"wild_group"]]],
+ ["Para mezclar",[["Red Bull","250 ml",15,"rb"],["Coca-Cola","Botella personal",8,"coca"],["Frugos del Valle","500 ml",6,"frugos"],["Agua Cielo","Botella",4,"agua"],["Evervess Ginger Ale","1.5 L",15,"ginger"]]]];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cbl').innerHTML=C.map((c,i)=>`<article class="cb"><div class="stk"><img class="b" src="img/${c[3]}.webp" alt="${e(c[0])}">${c[4].map((m,j)=>`<img class="m${j}" src="img/${m}.webp" alt="">`).join('')}</div><div class="ct"><small>Combo N.º ${String(i+1).padStart(2,'0')}</small><h3>${e(c[0])}</h3><p class="mx">${e(c[1])}</p><div class="p"><span>S/</span> ${c[2]}</div></div></article>`).join('');
+document.getElementById('ind').innerHTML=I.map(g=>`<h3 class="cat">${e(g[0])}</h3><div class="grid">${g[1].map(t=>`<div class="it"><img src="img/${t[3]}.webp" alt="${e(t[0])}" loading="lazy"><h3>${e(t[0])}</h3><span class="d">${e(t[1])}</span><div class="p">S/ ${t[2]}</div></div>`).join('')}</div>`).join('');
+const tabs=[...document.querySelectorAll('.tabs a')];
+const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)tabs.forEach(t=>t.classList.toggle('on',t.dataset.s===x.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+['combos','individual'].forEach(id=>io.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
